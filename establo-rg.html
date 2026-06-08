@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Establo RG — Pomalca, Chiclayo, Lambayeque</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --verde: #2d5016;
+  --verde2: #3d6b1f;
+  --verde-claro: #7aad3a;
+  --tierra: #8b5e3c;
+  --tierra2: #c4854a;
+  --crema: #fdf6ec;
+  --crema2: #f5ead8;
+  --text: #2a1f14;
+  --muted: #7a6652;
+  --blanco: #ffffff;
+  --borde: rgba(45,80,22,0.15);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--crema);
+  color: var(--text);
+  font-family: 'Lato', sans-serif;
+  font-weight: 400;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* TEXTURA FONDO */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%232d5016' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* NAV */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(253,246,236,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--borde);
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+}
+.logo-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+.logo-icon {
+  width: 42px; height: 42px;
+  background: var(--verde);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+}
+.logo-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--verde);
+  line-height: 1;
+}
+.logo-sub { font-size: 11px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a { text-decoration: none; color: var(--muted); font-size: 13px; letter-spacing: 1px; text-transform: uppercase; font-weight: 700; transition: color .2s; }
+.nav-links a:hover { color: var(--verde); }
+.nav-cta {
+  background: var(--verde);
+  color: var(--blanco);
+  padding: 10px 24px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background .2s, transform .15s;
+}
+.nav-cta:hover { background: var(--verde2); transform: translateY(-1px); }
+
+/* HERO */
+.hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 0 8%;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 80% at 100% 50%, rgba(122,173,58,0.15) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 60% at 0% 100%, rgba(45,80,22,0.12) 0%, transparent 50%),
+    linear-gradient(180deg, var(--crema) 0%, var(--crema2) 100%);
+}
+/* Decoración campo */
+.hero-decoration {
+  position: absolute;
+  right: 5%;
+  bottom: 0;
+  font-size: 220px;
+  line-height: 1;
+  opacity: 0.12;
+  user-select: none;
+  filter: sepia(1) saturate(0.5);
+}
+.hero-content { position: relative; z-index: 1; max-width: 620px; }
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(45,80,22,0.08);
+  border: 1px solid rgba(45,80,22,0.2);
+  border-radius: 99px;
+  padding: 6px 18px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--verde);
+  font-weight: 700;
+  margin-bottom: 32px;
+}
+.hero-badge::before { content: '🌿'; font-size: 14px; }
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(44px, 6vw, 76px);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--verde);
+  margin-bottom: 10px;
+}
+h1 span { color: var(--tierra2); font-style: italic; }
+.hero-lugar {
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.hero-lugar::before { content: '📍'; font-size: 14px; }
+.hero-desc {
+  font-size: 17px;
+  color: var(--muted);
+  max-width: 500px;
+  margin-bottom: 44px;
+  line-height: 1.8;
+}
+.hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--verde);
+  color: var(--blanco);
+  font-family: 'Lato', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 14px 32px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background .2s, transform .15s, box-shadow .2s;
+}
+.btn-primary:hover { background: var(--verde2); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(45,80,22,0.25); }
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--verde);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 14px 32px;
+  border: 2px solid var(--verde);
+  border-radius: 4px;
+  text-decoration: none;
+  transition: background .2s, color .2s;
+}
+.btn-secondary:hover { background: var(--verde); color: var(--blanco); }
+.hero-stats {
+  display: flex;
+  gap: 48px;
+  margin-top: 64px;
+  padding-top: 40px;
+  border-top: 1px solid var(--borde);
+  flex-wrap: wrap;
+}
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--verde);
+}
+.stat-label { font-size: 12px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-top: 2px; }
+
+/* FRANJA DECORATIVA */
+.franja {
+  background: var(--verde);
+  padding: 18px 6%;
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.franja-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255,255,255,0.85);
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.franja-item span { font-size: 18px; }
+
+/* HISTORIA */
+.historia {
+  padding: 100px 8%;
+  position: relative; z-index: 1;
+}
+.historia-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.section-chip {
+  display: inline-block;
+  background: rgba(45,80,22,0.08);
+  color: var(--verde);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 99px;
+  margin-bottom: 20px;
+}
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 4vw, 46px);
+  font-weight: 700;
+  color: var(--verde);
+  line-height: 1.15;
+  margin-bottom: 24px;
+}
+h2 em { font-style: italic; color: var(--tierra2); }
+.historia-texto p {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.9;
+  margin-bottom: 20px;
+}
+.historia-texto p strong { color: var(--text); font-weight: 700; }
+.historia-img-wrap {
+  position: relative;
+}
+.historia-img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  background: linear-gradient(135deg, var(--crema2) 0%, #e8d5b7 100%);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 120px;
+  border: 1px solid var(--borde);
+  overflow: hidden;
+  position: relative;
+}
+.historia-img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(45,80,22,0.15) 100%);
+}
+.historia-tag-float {
+  position: absolute;
+  bottom: -20px;
+  left: -20px;
+  background: var(--verde);
+  color: var(--blanco);
+  border-radius: 8px;
+  padding: 20px 24px;
+  box-shadow: 0 8px 32px rgba(45,80,22,0.25);
+}
+.tag-float-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1;
+}
+.tag-float-label { font-size: 12px; opacity: 0.8; margin-top: 4px; letter-spacing: 1px; text-transform: uppercase; }
+
+/* FAMILIA */
+.familia {
+  background: var(--verde);
+  padding: 100px 8%;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+.familia::before {
+  content: '🌾';
+  position: absolute;
+  right: 5%;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 280px;
+  opacity: 0.06;
+  pointer-events: none;
+}
+.familia-header { text-align: center; margin-bottom: 64px; }
+.familia-header h2 { color: var(--blanco); }
+.familia-header p { color: rgba(255,255,255,0.7); font-size: 17px; max-width: 520px; margin: 0 auto; line-height: 1.8; }
+.section-chip-light {
+  display: inline-block;
+  background: rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.9);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 99px;
+  margin-bottom: 20px;
+}
+.familia-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.miembro-card {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 12px;
+  padding: 32px 24px;
+  text-align: center;
+  transition: background .2s, transform .2s;
+}
+.miembro-card:hover { background: rgba(255,255,255,0.14); transform: translateY(-4px); }
+.miembro-avatar {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 36px;
+  margin: 0 auto 16px;
+  border: 2px solid rgba(255,255,255,0.2);
+}
+.miembro-nombre {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--blanco);
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+.miembro-rol {
+  font-size: 12px;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.miembro-desc {
+  margin-top: 12px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.6;
+}
+
+/* PRODUCTOS */
+.productos { padding: 100px 8%; position: relative; z-index: 1; }
+.productos-header { text-align: center; margin-bottom: 64px; }
+.productos-header p { color: var(--muted); font-size: 17px; max-width: 500px; margin: 0 auto; }
+.productos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+.producto-card {
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform .25s, box-shadow .25s;
+}
+.producto-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(45,80,22,0.12); }
+.producto-img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  background: linear-gradient(135deg, var(--crema2), #e0d0b0);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 80px;
+  position: relative;
+}
+.producto-badge {
+  position: absolute;
+  top: 14px; left: 14px;
+  background: var(--verde);
+  color: var(--blanco);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 99px;
+}
+.producto-info { padding: 24px; }
+.producto-nombre {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--verde);
+  margin-bottom: 10px;
+}
+.producto-desc { font-size: 14px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; }
+.producto-detalle {
+  display: flex;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--borde);
+}
+.detalle-item { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 4px; }
+.detalle-item span { font-size: 14px; }
+
+/* VALORES */
+.valores {
+  background: var(--crema2);
+  padding: 100px 8%;
+  position: relative; z-index: 1;
+}
+.valores-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 32px;
+  margin-top: 64px;
+}
+.valor-card {
+  text-align: center;
+  padding: 40px 24px;
+  background: var(--blanco);
+  border-radius: 12px;
+  border: 1px solid var(--borde);
+  transition: transform .2s;
+}
+.valor-card:hover { transform: translateY(-4px); }
+.valor-icon { font-size: 48px; margin-bottom: 20px; display: block; }
+.valor-titulo {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--verde);
+  margin-bottom: 12px;
+}
+.valor-desc { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+/* CONTACTO */
+.contacto {
+  padding: 100px 8%;
+  position: relative; z-index: 1;
+}
+.contacto-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+.contacto-info h2 { margin-bottom: 20px; }
+.contacto-info p { color: var(--muted); font-size: 16px; line-height: 1.8; margin-bottom: 40px; }
+.contacto-datos { display: flex; flex-direction: column; gap: 20px; }
+.dato-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px;
+  background: var(--crema2);
+  border-radius: 10px;
+  border: 1px solid var(--borde);
+}
+.dato-icon { font-size: 24px; flex-shrink: 0; }
+.dato-label { font-size: 11px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; font-weight: 700; margin-bottom: 4px; }
+.dato-valor { font-size: 15px; color: var(--text); font-weight: 400; }
+.form-card {
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  padding: 40px;
+  box-shadow: 0 4px 32px rgba(45,80,22,0.06);
+}
+.form-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--verde);
+  margin-bottom: 28px;
+}
+.form-group { margin-bottom: 20px; }
+.form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--crema);
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  font-family: 'Lato', sans-serif;
+  font-size: 15px;
+  color: var(--text);
+  outline: none;
+  transition: border-color .2s;
+}
+.form-group input:focus,
+.form-group textarea:focus { border-color: var(--verde); }
+.form-group textarea { resize: vertical; min-height: 120px; }
+.form-btn {
+  width: 100%;
+  background: var(--verde);
+  color: var(--blanco);
+  border: none;
+  padding: 16px;
+  border-radius: 6px;
+  font-family: 'Lato', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .2s, transform .15s;
+}
+.form-btn:hover { background: var(--verde2); transform: translateY(-1px); }
+
+/* FOOTER */
+footer {
+  background: var(--text);
+  color: rgba(255,255,255,0.7);
+  padding: 60px 8% 32px;
+  position: relative; z-index: 1;
+}
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+}
+.footer-brand .logo-text { color: var(--crema); }
+.footer-brand .logo-sub { color: rgba(255,255,255,0.5); }
+.footer-brand p { font-size: 14px; margin-top: 16px; max-width: 280px; line-height: 1.8; }
+.footer-col-title { color: var(--blanco); font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px; }
+.footer-links { list-style: none; }
+.footer-links li { margin-bottom: 10px; }
+.footer-links a { text-decoration: none; color: rgba(255,255,255,0.55); font-size: 14px; transition: color .2s; }
+.footer-links a:hover { color: var(--verde-claro); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ANIMACIONES */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  nav { padding: 0 5%; }
+  .hero { padding: 60px 5%; min-height: 80vh; }
+  .historia-grid, .contacto-grid { grid-template-columns: 1fr; gap: 40px; }
+  .historia-tag-float { left: 0; bottom: -16px; }
+  .franja { gap: 24px; }
+  .footer-top { flex-direction: column; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo-nav">
+    <div class="logo-icon">🐄</div>
+    <div>
+      <div class="logo-text">Establo RG</div>
+      <div class="logo-sub">Pomalca · Lambayeque</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#historia">Nuestra historia</a></li>
+    <li><a href="#productos">Productos</a></li>
+    <li><a href="#familia">Familia</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="#contacto" class="nav-cta">Contáctanos</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-decoration">🐄</div>
+  <div class="hero-content">
+    <div class="hero-badge">Ganadería familiar desde hace más de 10 años</div>
+    <h1>Tradición,<br>campo y <span>pasión</span></h1>
+    <div class="hero-lugar">Pomalca · Chiclayo · Lambayeque · Perú</div>
+    <p class="hero-desc">En el corazón de Lambayeque, la familia Rafael cultiva cada día la promesa de una ganadería honesta, cercana a la tierra y dedicada con el alma a quienes confían en nosotros.</p>
+    <div class="hero-btns">
+      <a href="#productos" class="btn-primary">Nuestros productos 🥛</a>
+      <a href="#historia" class="btn-secondary">Conocernos →</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">100+</div>
+        <div class="stat-label">Cabezas de ganado</div>
+      </div>
+      <div>
+        <div class="stat-num">+15</div>
+        <div class="stat-label">Años de trabajo</div>
+      </div>
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Campo natural</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FRANJA -->
+<div class="franja">
+  <div class="franja-item"><span>🌿</span> Producción natural</div>
+  <div class="franja-item"><span>🥛</span> Leche fresca diaria</div>
+  <div class="franja-item"><span>🤝</span> Proveedor Grupo Andilac</div>
+  <div class="franja-item"><span>🐄</span> Más de 100 animales</div>
+  <div class="franja-item"><span>📍</span> Pomalca, Lambayeque</div>
+</div>
+
+<!-- HISTORIA -->
+<section class="historia" id="historia">
+  <div class="historia-grid">
+    <div class="historia-texto fade-up">
+      <div class="section-chip">Nuestra historia</div>
+      <h2>Una familia que <em>vive</em> el campo</h2>
+      <p>Establo RG nació del sueño de <strong>Rigoberto Rafael Sempertegui</strong> y <strong>Gladys Ruiz Estela</strong>, una pareja que creyó en la tierra cuando otros la abandonaban. Con sus propias manos, con madrugadas de niebla norteña y tardes de sol inclemente, construyeron lo que hoy es uno de los establos más sólidos de Pomalca.</p>
+      <p>No fue fácil. Pero cada vaca que nació, cada litro de leche que salió al amanecer, cada empleado que llegó a trabajar con orgullo, fue un ladrillo más en esta historia familiar. Rigoberto aprendió a leer el campo como pocos; Gladys convirtió el esfuerzo del hogar en el corazón invisible que sostiene todo.</p>
+      <p>Hoy, con más de <strong>100 cabezas de ganado</strong> y siendo proveedores de <strong>Grupo Andilac</strong>, el Establo RG es prueba de que el trabajo honesto, la familia unida y el amor por la tierra pueden más que cualquier obstáculo.</p>
+      <p style="font-style: italic; color: var(--verde); font-family: 'Playfair Display', serif; font-size: 17px; border-left: 3px solid var(--verde-claro); padding-left: 20px; margin-top: 28px;">"Cuando cuidas bien a tus animales, ellos cuidan de tu familia." — Rigoberto Rafael</p>
+    </div>
+    <div class="historia-img-wrap fade-up">
+      <div class="historia-img">🐄</div>
+      <div class="historia-tag-float">
+        <div class="tag-float-num">+15</div>
+        <div class="tag-float-label">Años en el campo</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAMILIA -->
+<section class="familia" id="familia">
+  <div class="familia-header fade-up">
+    <div class="section-chip-light">La familia Rafael</div>
+    <h2 style="color: var(--blanco);">El alma detrás<br>del establo</h2>
+    <p>Detrás de cada litro de leche, de cada amanecer en el campo, hay cuatro personas que lo dan todo. Esta es la familia que hace posible el Establo RG.</p>
+  </div>
+  <div class="familia-grid">
+    <div class="miembro-card fade-up">
+      <div class="miembro-avatar">👨‍🌾</div>
+      <div class="miembro-nombre">Rigoberto Rafael Sempertegui</div>
+      <div class="miembro-rol">Fundador & Ganadero</div>
+      <div class="miembro-desc">El hombre que levantó este sueño con sus manos. Conoce cada animal, cada rincón del campo y cada estación del norte peruano como nadie.</div>
+    </div>
+    <div class="miembro-card fade-up">
+      <div class="miembro-avatar">👩‍🍳</div>
+      <div class="miembro-nombre">Gladys Ruiz Estela</div>
+      <div class="miembro-rol">Co-fundadora & Corazón del hogar</div>
+      <div class="miembro-desc">La fuerza silenciosa detrás de todo. Su dedicación y amor convirtieron un trabajo duro en un hogar lleno de orgullo y propósito.</div>
+    </div>
+    <div class="miembro-card fade-up">
+      <div class="miembro-avatar">👨‍💻</div>
+      <div class="miembro-nombre">Diego Rafael Ruiz</div>
+      <div class="miembro-rol">Hijo & Futuro del negocio</div>
+      <div class="miembro-desc">Estudiante de Economía con visión de futuro. Trae nuevas ideas para llevar el legado familiar al siguiente nivel con tecnología y emprendimiento.</div>
+    </div>
+    <div class="miembro-card fade-up">
+      <div class="miembro-avatar">🌾</div>
+      <div class="miembro-nombre">Stalin Rafael Ruiz</div>
+      <div class="miembro-rol">Hijo & Parte del equipo</div>
+      <div class="miembro-desc">Criado entre el olor a tierra y el mugido del ganado, Stalin lleva el campo en la sangre y representa la continuidad de esta historia.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTOS -->
+<section class="productos" id="productos">
+  <div class="productos-header fade-up">
+    <div class="section-chip">Lo que ofrecemos</div>
+    <h2>Producción del <em>campo</em><br>a tu mesa</h2>
+    <p>Productos criados con cuidado, en campo abierto, bajo el sol de Lambayeque. Sin atajos, sin artificios.</p>
+  </div>
+  <div class="productos-grid">
+    <div class="producto-card fade-up">
+      <div class="producto-img">
+        🥛
+        <span class="producto-badge">Producto estrella</span>
+      </div>
+      <div class="producto-info">
+        <div class="producto-nombre">Leche Fresca</div>
+        <div class="producto-desc">Leche entera recién ordeñada, directa de nuestras vacas al proveedor. Alta calidad, control diario y producción constante para abastecer a Grupo Andilac.</div>
+        <div class="producto-detalle">
+          <div class="detalle-item"><span>🐄</span> 100+ vacas</div>
+          <div class="detalle-item"><span>📅</span> Producción diaria</div>
+          <div class="detalle-item"><span>✅</span> Calidad certificada</div>
+        </div>
+      </div>
+    </div>
+    <div class="producto-card fade-up">
+      <div class="producto-img">🐄</div>
+      <div class="producto-info">
+        <div class="producto-nombre">Ganado Bovino</div>
+        <div class="producto-desc">Animales criados en campo natural, bien alimentados y con atención veterinaria constante. Nuestra manada es el corazón productivo del establo.</div>
+        <div class="producto-detalle">
+          <div class="detalle-item"><span>🌿</span> Pasto natural</div>
+          <div class="detalle-item"><span>💉</span> Control sanitario</div>
+          <div class="detalle-item"><span>🏡</span> Crianza familiar</div>
+        </div>
+      </div>
+    </div>
+    <div class="producto-card fade-up">
+      <div class="producto-img">🐾</div>
+      <div class="producto-info">
+        <div class="producto-nombre">Otros Animales</div>
+        <div class="producto-desc">Además del ganado bovino, el Establo RG alberga otros animales como parte de una ganadería diversa y equilibrada con el entorno natural de Pomalca.</div>
+        <div class="producto-detalle">
+          <div class="detalle-item"><span>🌾</span> Campo diverso</div>
+          <div class="detalle-item"><span>🤲</span> Crianza artesanal</div>
+          <div class="detalle-item"><span>🏔️</span> Norte peruano</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALORES -->
+<section class="valores">
+  <div style="text-align: center;" class="fade-up">
+    <div class="section-chip">Por qué elegirnos</div>
+    <h2>Ganadería con <em>valores</em></h2>
+  </div>
+  <div class="valores-grid">
+    <div class="valor-card fade-up">
+      <span class="valor-icon">🌿</span>
+      <div class="valor-titulo">Naturaleza primero</div>
+      <div class="valor-desc">Nuestros animales crecen en campo abierto, con pasto natural y bajo el cielo norteño. Ningún atajo compromete su bienestar.</div>
+    </div>
+    <div class="valor-card fade-up">
+      <span class="valor-icon">👨‍👩‍👦</span>
+      <div class="valor-titulo">Familia y trabajo</div>
+      <div class="valor-desc">Somos una empresa familiar. Cada decisión se toma con el cuidado y la responsabilidad de quien trabaja para los suyos.</div>
+    </div>
+    <div class="valor-card fade-up">
+      <span class="valor-icon">🤝</span>
+      <div class="valor-titulo">Compromiso real</div>
+      <div class="valor-desc">Más de 15 años siendo un proveedor confiable. Nuestra palabra vale tanto como nuestra producción diaria.</div>
+    </div>
+    <div class="valor-card fade-up">
+      <span class="valor-icon">📈</span>
+      <div class="valor-titulo">Crecimiento continuo</div>
+      <div class="valor-desc">Con la nueva generación Rafael incorporando conocimiento y tecnología, el futuro del establo es más brillante que nunca.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contacto" id="contacto">
+  <div class="contacto-grid">
+    <div class="contacto-info fade-up">
+      <div class="section-chip">Ubicación y contacto</div>
+      <h2>Estamos en <em>Pomalca</em></h2>
+      <p>¿Quieres saber más sobre nuestra producción, visitar el establo o hablar con nosotros? Escríbenos, somos una familia y siempre hay alguien dispuesto a atenderte.</p>
+      <div class="contacto-datos">
+        <div class="dato-item">
+          <div class="dato-icon">📍</div>
+          <div>
+            <div class="dato-label">Ubicación</div>
+            <div class="dato-valor">Pomalca, Chiclayo, Lambayeque — Perú</div>
+          </div>
+        </div>
+        <div class="dato-item">
+          <div class="dato-icon">👤</div>
+          <div>
+            <div class="dato-label">Propietarios</div>
+            <div class="dato-valor">Rigoberto Rafael Sempertegui & Gladys Ruiz Estela</div>
+          </div>
+        </div>
+        <div class="dato-item">
+          <div class="dato-icon">🤝</div>
+          <div>
+            <div class="dato-label">Proveedor oficial</div>
+            <div class="dato-valor">Grupo Andilac</div>
+          </div>
+        </div>
+        <div class="dato-item">
+          <div class="dato-icon">🐄</div>
+          <div>
+            <div class="dato-label">Producción</div>
+            <div class="dato-valor">Más de 100 cabezas de ganado · Leche fresca diaria</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="form-card fade-up">
+      <div class="form-title">Envíanos un mensaje 🌿</div>
+      <div class="form-group">
+        <label>Tu nombre</label>
+        <input type="text" placeholder="¿Cómo te llamas?">
+      </div>
+      <div class="form-group">
+        <label>Correo electrónico</label>
+        <input type="email" placeholder="tu@correo.com">
+      </div>
+      <div class="form-group">
+        <label>¿En qué podemos ayudarte?</label>
+        <textarea placeholder="Cuéntanos..."></textarea>
+      </div>
+      <button class="form-btn" onclick="enviarMensaje()">Enviar mensaje 🤝</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="logo-nav" style="text-decoration:none">
+        <div class="logo-icon">🐄</div>
+        <div>
+          <div class="logo-text">Establo RG</div>
+          <div class="logo-sub">Pomalca · Lambayeque</div>
+        </div>
+      </a>
+      <p>Una familia, una tierra, una promesa. Ganadería honesta desde Pomalca para el norte del Perú.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Navegación</div>
+      <ul class="footer-links">
+        <li><a href="#historia">Nuestra historia</a></li>
+        <li><a href="#familia">La familia</a></li>
+        <li><a href="#productos">Productos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Producción</div>
+      <ul class="footer-links">
+        <li><a href="#">Leche fresca</a></li>
+        <li><a href="#">Ganado bovino</a></li>
+        <li><a href="#">Proveedor Andilac</a></li>
+        <li><a href="#">Campo natural</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Establo RG · Familia Rafael · Pomalca, Lambayeque, Perú</span>
+    <span>Hecho con ❤️ y tecnología por Diego Rafael</span>
+  </div>
+</footer>
+
+<script>
+// Animaciones al hacer scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// Formulario
+function enviarMensaje() {
+  const btn = document.querySelector('.form-btn');
+  btn.textContent = '✓ Mensaje enviado — ¡Gracias!';
+  btn.style.background = '#3d6b1f';
+  setTimeout(() => {
+    btn.textContent = 'Enviar mensaje 🤝';
+    btn.style.background = '';
+  }, 3000);
+}
+</script>
+</body>
+</html>
